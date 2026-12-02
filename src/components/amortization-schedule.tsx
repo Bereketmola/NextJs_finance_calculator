@@ -66,23 +66,22 @@ export function AmortizationSchedule({
   const totalYears = Math.max(Math.ceil(schedule.rows.length / 12), 1);
   const isAllYears = selectedYear === ALL_YEARS;
   const selectedYearNumber = Number.parseInt(selectedYear, 10);
+  // Fall back to year 1 if the term shortened past the selected year.
   const activeYear =
-    isAllYears || (selectedYearNumber >= 1 && selectedYearNumber <= totalYears)
-      ? selectedYear
-      : "1";
+    !isAllYears && selectedYearNumber >= 1 && selectedYearNumber <= totalYears
+      ? selectedYearNumber
+      : 1;
 
   const visibleRows = isAllYears
     ? schedule.rows
-    : schedule.rows.filter((row) => row.year === Number(activeYear));
+    : schedule.rows.filter((row) => row.year === activeYear);
 
-  const totals = visibleRows.reduce(
-    (accumulator, row) => ({
-      payment: accumulator.payment + row.payment,
-      interest: accumulator.interest + row.interest,
-      principal: accumulator.principal + row.principal,
-    }),
-    { payment: 0, interest: 0, principal: 0 },
-  );
+  const totals = { payment: 0, interest: 0, principal: 0 };
+  for (const row of visibleRows) {
+    totals.payment += row.payment;
+    totals.interest += row.interest;
+    totals.principal += row.principal;
+  }
 
   const endingBalance = visibleRows[visibleRows.length - 1]?.balance ?? 0;
 
@@ -115,7 +114,7 @@ export function AmortizationSchedule({
       <CardContent className="flex flex-col gap-4">
         {schedule.rows.length === 0 ? (
           <div className="rounded-lg border border-dashed border-border/70 px-4 py-8 text-center text-sm text-muted-foreground">
-            Add a deposit below the property price to see the amortisation
+            Enter a property price above your deposit to see the amortisation
             schedule.
           </div>
         ) : (
@@ -130,7 +129,7 @@ export function AmortizationSchedule({
                 </span>
                 <Select
                   items={yearOptions}
-                  value={activeYear}
+                  value={isAllYears ? ALL_YEARS : String(activeYear)}
                   onValueChange={(value) => setSelectedYear(String(value))}
                 >
                   <SelectTrigger

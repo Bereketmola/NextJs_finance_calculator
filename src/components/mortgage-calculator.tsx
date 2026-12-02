@@ -129,7 +129,9 @@ export function MortgageCalculator() {
             format={{ maximumFractionDigits: 0 }}
           >
             <ProgressLabel>Interest share of total cost</ProgressLabel>
-            <ProgressValue>{() => `${interestPercent}%`}</ProgressValue>
+            <ProgressValue>
+              {() => formatPercent(interestPercent, 0)}
+            </ProgressValue>
           </Progress>
 
           <dl className="grid grid-cols-2 gap-4">
@@ -154,7 +156,7 @@ export function MortgageCalculator() {
           Estimates only. Lender fees, insurance and taxes are not included.
         </p>
         <Link
-          href="/mortgage-repayments-calculator#amortization"
+          href="/mortgage-calculator#amortization"
           className="shrink-0 rounded text-xs font-medium text-brand outline-none transition-colors hover:text-brand/80 focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           Full schedule

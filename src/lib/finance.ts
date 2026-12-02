@@ -1,3 +1,8 @@
+/** Coerce non-finite input (NaN, Infinity) to 0 so results stay finite. */
+function toFiniteNumber(value: number): number {
+  return Number.isFinite(value) ? value : 0;
+}
+
 export type MortgageInput = {
   amount: number;
   annualRate: number;
@@ -24,15 +29,16 @@ export function calculateMortgage({
   annualRate,
   years,
 }: MortgageInput): MortgageResult {
-  const months = Math.max(Math.round(years * 12), 1);
-  const monthlyRate = annualRate / 100 / 12;
+  const loanAmount = Math.max(toFiniteNumber(amount), 0);
+  const monthlyRate = Math.max(toFiniteNumber(annualRate), 0) / 100 / 12;
+  const months = Math.max(Math.round(toFiniteNumber(years) * 12), 1);
   const growth = (1 + monthlyRate) ** months;
   const monthly =
     monthlyRate === 0
-      ? amount / months
-      : (amount * monthlyRate * growth) / (growth - 1);
+      ? loanAmount / months
+      : (loanAmount * monthlyRate * growth) / (growth - 1);
   const total = monthly * months;
-  const interest = total - amount;
+  const interest = total - loanAmount;
 
   return {
     monthly,
@@ -72,12 +78,12 @@ export function calculateMortgageRepayments({
   annualRate,
   years,
 }: MortgageRepaymentInput): MortgageRepaymentResult {
-  const price = Math.max(propertyPrice, 0);
-  const appliedDeposit = Math.min(Math.max(deposit, 0), price);
+  const price = Math.max(toFiniteNumber(propertyPrice), 0);
+  const appliedDeposit = Math.min(Math.max(toFiniteNumber(deposit), 0), price);
   const loanAmount = price - appliedDeposit;
   const mortgage = calculateMortgage({
     amount: loanAmount,
-    annualRate: Math.max(annualRate, 0),
+    annualRate,
     years,
   });
 
@@ -124,10 +130,12 @@ export function calculateAmortizationSchedule({
   annualRate,
   years,
 }: MortgageInput): AmortizationSchedule {
-  const loanAmount = Math.max(Number.isFinite(amount) ? amount : 0, 0);
-  const safeRate = Math.max(Number.isFinite(annualRate) ? annualRate : 0, 0);
-  const safeYears = Math.max(Number.isFinite(years) ? years : 0, 0);
-  const months = Math.max(Math.round(safeYears * 12), 1);
+  const loanAmount = Math.max(toFiniteNumber(amount), 0);
+  const safeRate = Math.max(toFiniteNumber(annualRate), 0);
+  const months = Math.max(
+    Math.round(Math.max(toFiniteNumber(years), 0) * 12),
+    1,
+  );
 
   if (loanAmount === 0) {
     return { rows: [], totalPaid: 0, totalInterest: 0, totalPrincipal: 0 };
@@ -217,24 +225,29 @@ export function calculateCompoundGrowth({
   annualRate,
   years,
 }: CompoundInput): CompoundResult {
-  const monthlyRate = annualRate / 100 / 12;
-  const totalMonths = Math.max(Math.round(years * 12), 1);
+  const initial = Math.max(toFiniteNumber(principal), 0);
+  const contribution = Math.max(toFiniteNumber(monthlyContribution), 0);
+  const monthlyRate = toFiniteNumber(annualRate) / 100 / 12;
+  const totalMonths = Math.max(
+    Math.round(Math.max(toFiniteNumber(years), 0) * 12),
+    1,
+  );
 
   const points: GrowthPoint[] = [
     {
       label: "Start",
-      contributions: principal,
+      contributions: initial,
       interest: 0,
-      balance: principal,
+      balance: initial,
     },
   ];
 
-  let balance = principal;
-  let contributions = principal;
+  let balance = initial;
+  let contributions = initial;
 
   for (let month = 1; month <= totalMonths; month += 1) {
-    balance = balance * (1 + monthlyRate) + monthlyContribution;
-    contributions += monthlyContribution;
+    balance = balance * (1 + monthlyRate) + contribution;
+    contributions += contribution;
 
     if (month % 12 === 0 || month === totalMonths) {
       points.push({

@@ -40,6 +40,7 @@ const DEFAULTS = {
 };
 
 const LIMITS = {
+  price: { min: 0, max: 10_000_000 },
   rate: { min: 0, max: 20 },
   term: { min: 1, max: 40 },
 };
@@ -103,6 +104,7 @@ export function MortgageRepaymentsCalculator() {
   const interestPercent = Math.round(result.interestShare * 100);
   const depositPercent = Math.round(result.depositShare * 100);
   const loanToValuePercent = Math.round(result.loanToValue * 100);
+  const depositLabel = `${formatCurrency(result.deposit)} (${formatPercent(depositPercent, 0)})`;
   const numberOfPayments = Math.round(termValue * 12);
   const termLabel = `${termValue} ${termValue === 1 ? "year" : "years"}`;
 
@@ -147,13 +149,18 @@ export function MortgageRepaymentsCalculator() {
                     id="mortgage-property-price"
                     type="number"
                     inputMode="decimal"
-                    min={0}
+                    min={LIMITS.price.min}
                     step={1000}
                     value={propertyPrice}
                     onChange={(event) => setPropertyPrice(event.target.value)}
                     onBlur={() =>
                       setPropertyPrice(
-                        normalize(propertyPrice, 0, 10_000_000, 0),
+                        normalize(
+                          propertyPrice,
+                          LIMITS.price.min,
+                          LIMITS.price.max,
+                          0,
+                        ),
                       )
                     }
                     className={`${NUMBER_INPUT_CLASS} pl-7 tabular-nums`}
@@ -378,7 +385,9 @@ export function MortgageRepaymentsCalculator() {
               format={{ maximumFractionDigits: 0 }}
             >
               <ProgressLabel>Interest share of total repayable</ProgressLabel>
-              <ProgressValue>{() => `${interestPercent}%`}</ProgressValue>
+              <ProgressValue>
+                {() => formatPercent(interestPercent, 0)}
+              </ProgressValue>
             </Progress>
 
             <Separator />
@@ -393,13 +402,13 @@ export function MortgageRepaymentsCalculator() {
               <div className="flex flex-col gap-1">
                 <dt className="text-sm text-muted-foreground">Deposit</dt>
                 <dd className="text-sm font-medium tabular-nums">
-                  {formatCurrency(result.deposit)} ({depositPercent}%)
+                  {depositLabel}
                 </dd>
               </div>
               <div className="flex flex-col gap-1">
                 <dt className="text-sm text-muted-foreground">Loan-to-value</dt>
                 <dd className="text-sm font-medium tabular-nums">
-                  {loanToValuePercent}%
+                  {formatPercent(loanToValuePercent, 0)}
                 </dd>
               </div>
               <div className="flex flex-col gap-1">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Example Card — FinWise",
+  title: "Example Card",
   description: "A simple example card for the FinWise test page.",
 };
 
@@ -165,7 +165,9 @@ export default function TestPage() {
                 Back to FinWise
                 <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
-              <span className="text-xs font-medium text-pink-900/60">/test</span>
+              <span className="text-xs font-medium text-pink-900/60">
+                /test
+              </span>
             </div>
           </article>
         </div>

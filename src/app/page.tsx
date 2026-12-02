@@ -28,7 +28,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { CompoundInterestCalculator } from "@/components/compound-interest-calculator";
-import { HeroPreview } from "@/components/hero-preview";
+import { HeroSlideshow } from "@/components/hero-slideshow";
 import { MortgageCalculator } from "@/components/mortgage-calculator";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -140,41 +140,29 @@ function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden border-b border-border/60"
+      className="relative isolate overflow-hidden border-b border-border/60 bg-black text-white"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-70"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-          maskImage:
-            "radial-gradient(ellipse 60% 55% at 50% 0%, black 10%, transparent 75%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 60% 55% at 50% 0%, black 10%, transparent 75%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -z-10 size-[34rem] -translate-x-1/2 rounded-full bg-brand/10 blur-3xl"
-      />
+      <HeroSlideshow />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
-        <div className="flex flex-col items-start gap-6">
-          <Badge variant="secondary">
+      <div className="relative z-10 mx-auto flex min-h-[32rem] max-w-6xl flex-col justify-center px-4 py-20 sm:min-h-[36rem] sm:px-6 lg:min-h-[40rem] lg:px-8 lg:py-28">
+        <div className="flex max-w-2xl flex-col items-start gap-6">
+          <Badge
+            variant="secondary"
+            className="border border-white/15 bg-white/10 text-white backdrop-blur-sm"
+          >
             <SparklesIcon data-icon="inline-start" />
             Smarter financial planning
           </Badge>
 
           <h1
             id="hero-heading"
-            className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl"
+            className="text-4xl font-semibold tracking-tight text-balance text-white sm:text-5xl lg:text-6xl"
           >
-            Plan your money with <span className="text-brand">confidence</span>.
+            Plan your money with{" "}
+            <span className="text-emerald-300">confidence</span>.
           </h1>
 
-          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+          <p className="max-w-xl text-lg leading-relaxed text-white/85">
             Two clear, powerful calculators for the decisions that matter most.
             Estimate your mortgage repayments and watch your savings grow with
             compound interest — in seconds.
@@ -183,6 +171,7 @@ function Hero() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button
               size="lg"
+              className="bg-brand text-brand-foreground hover:bg-brand/90"
               render={<a href="#calculators" />}
               nativeButton={false}
             >
@@ -192,6 +181,7 @@ function Hero() {
             <Button
               size="lg"
               variant="outline"
+              className="border-white/35 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
               render={<a href="#mortgage" />}
               nativeButton={false}
             >
@@ -203,7 +193,10 @@ function Hero() {
             {["No sign-up needed", "Free to use", "Instant results"].map(
               (item) => (
                 <li key={item}>
-                  <Badge variant="outline">
+                  <Badge
+                    variant="outline"
+                    className="border-white/25 bg-white/5 text-white/90 backdrop-blur-sm"
+                  >
                     <CheckIcon data-icon="inline-start" />
                     {item}
                   </Badge>
@@ -212,8 +205,6 @@ function Hero() {
             )}
           </ul>
         </div>
-
-        <HeroPreview />
       </div>
     </section>
   );
@@ -310,7 +301,7 @@ function Calculators() {
             <BenefitList items={mortgageBenefits} />
             <div>
               <Button
-                render={<Link href="/mortgage-repayments-calculator" />}
+                render={<Link href="/mortgage-calculator" />}
                 nativeButton={false}
               >
                 Open the mortgage calculator

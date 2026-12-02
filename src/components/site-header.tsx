@@ -23,7 +23,7 @@ export const sectionLinks = [
 
 export const navLinks = [
   ...sectionLinks,
-  { label: "Mortgage calculator", href: "/mortgage-repayments-calculator" },
+  { label: "Mortgage calculator", href: "/mortgage-calculator" },
 ];
 
 export function SiteHeader() {

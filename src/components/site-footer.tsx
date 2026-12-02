@@ -7,7 +7,7 @@ import { SiteLogo } from "@/components/site-logo";
 const calculatorLinks = [
   {
     label: "Mortgage repayments calculator",
-    href: "/mortgage-repayments-calculator",
+    href: "/mortgage-calculator",
   },
   { label: "Compound interest calculator", href: "/#compound" },
 ];

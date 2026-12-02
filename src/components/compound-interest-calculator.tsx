@@ -146,7 +146,7 @@ export function CompoundInterestCalculator() {
             </div>
             <Badge variant="secondary">
               <TrendingUpIcon data-icon="inline-start" />
-              {growthPercent}% growth
+              {formatPercent(growthPercent, 0)} growth
             </Badge>
           </div>
 
