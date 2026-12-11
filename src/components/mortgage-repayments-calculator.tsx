@@ -118,7 +118,7 @@ export function MortgageRepaymentsCalculator() {
   return (
     <>
       <div className="grid items-start gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <Card>
+        <Card className="shadow-sm shadow-brand/5">
           <CardHeader>
             <CardTitle>Your mortgage details</CardTitle>
             <CardDescription>
@@ -332,7 +332,7 @@ export function MortgageRepaymentsCalculator() {
           </CardFooter>
         </Card>
 
-        <Card className="lg:sticky lg:top-20">
+        <Card className="shadow-sm shadow-brand/5 ring-brand/15 lg:sticky lg:top-20">
           <CardHeader>
             <CardTitle>Estimated repayments</CardTitle>
             <CardDescription>
@@ -351,7 +351,7 @@ export function MortgageRepaymentsCalculator() {
               <span className="text-sm text-muted-foreground">
                 Monthly repayment
               </span>
-              <span className="text-4xl font-semibold tracking-tight tabular-nums">
+              <span className="text-4xl font-bold tracking-tight text-brand tabular-nums">
                 {formatCurrency(result.monthly)}
               </span>
               <span className="text-sm text-muted-foreground">

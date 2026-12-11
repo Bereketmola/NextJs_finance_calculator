@@ -269,3 +269,169 @@ export function calculateCompoundGrowth({
     interestShare: balance > 0 ? interest / balance : 0,
   };
 }
+
+export type CompoundScheduleRow = {
+  period: number;
+  label: string;
+  openingBalance: number;
+  contributions: number;
+  interest: number;
+  totalContributions: number;
+  totalInterest: number;
+  closingBalance: number;
+};
+
+export type CompoundScheduleInput = CompoundInput & {
+  frequency: "monthly" | "quarterly" | "annually";
+};
+
+export type CompoundScheduleResult = {
+  rows: CompoundScheduleRow[];
+  totalInvested: number;
+  totalInterest: number;
+  finalBalance: number;
+  periodsCount: number;
+};
+
+/**
+ * Generate a detailed compound investment schedule supporting monthly, quarterly, or annual frequencies
+ * without altering underlying total growth or assumptions.
+ */
+export function calculateCompoundSchedule({
+  principal,
+  monthlyContribution,
+  annualRate,
+  years,
+  frequency,
+}: CompoundScheduleInput): CompoundScheduleResult {
+  const initial = Math.max(toFiniteNumber(principal), 0);
+  const monthlyContrib = Math.max(toFiniteNumber(monthlyContribution), 0);
+  const safeRate = Math.max(toFiniteNumber(annualRate), 0);
+  const totalMonths = Math.max(
+    Math.round(Math.max(toFiniteNumber(years), 0) * 12),
+    1,
+  );
+  const monthlyRate = safeRate / 100 / 12;
+
+  let currentBalance = initial;
+  let runningContributions = initial;
+  let runningInterest = 0;
+
+  const monthlyRecords: Array<{
+    month: number;
+    openingBalance: number;
+    contribution: number;
+    interest: number;
+    closingBalance: number;
+    totalContributions: number;
+    totalInterest: number;
+  }> = [];
+
+  for (let m = 1; m <= totalMonths; m++) {
+    const opening = currentBalance;
+    const interest = opening * monthlyRate;
+    const contrib = monthlyContrib;
+    const closing = opening + interest + contrib;
+
+    runningContributions += contrib;
+    runningInterest += interest;
+    currentBalance = closing;
+
+    monthlyRecords.push({
+      month: m,
+      openingBalance: opening,
+      contribution: contrib,
+      interest,
+      closingBalance: closing,
+      totalContributions: runningContributions,
+      totalInterest: runningInterest,
+    });
+  }
+
+  const rows: CompoundScheduleRow[] = [];
+
+  if (frequency === "monthly") {
+    for (const r of monthlyRecords) {
+      rows.push({
+        period: r.month,
+        label: `Month ${r.month}`,
+        openingBalance: r.openingBalance,
+        contributions: r.contribution,
+        interest: r.interest,
+        totalContributions: r.totalContributions,
+        totalInterest: r.totalInterest,
+        closingBalance: r.closingBalance,
+      });
+    }
+  } else if (frequency === "quarterly") {
+    const totalQuarters = Math.ceil(totalMonths / 3);
+    for (let q = 1; q <= totalQuarters; q++) {
+      const startIdx = (q - 1) * 3;
+      const endIdx = Math.min(q * 3, totalMonths);
+      const qMonths = monthlyRecords.slice(startIdx, endIdx);
+
+      if (qMonths.length === 0) continue;
+
+      const openingBalance = qMonths[0].openingBalance;
+      const contributions = qMonths.reduce(
+        (sum, item) => sum + item.contribution,
+        0,
+      );
+      const interest = qMonths.reduce((sum, item) => sum + item.interest, 0);
+      const lastMonth = qMonths[qMonths.length - 1];
+
+      rows.push({
+        period: q,
+        label: `Q${q} (Yr ${Math.ceil((q * 3) / 12)})`,
+        openingBalance,
+        contributions,
+        interest,
+        totalContributions: lastMonth.totalContributions,
+        totalInterest: lastMonth.totalInterest,
+        closingBalance: lastMonth.closingBalance,
+      });
+    }
+  } else {
+    const totalYearsCount = Math.ceil(totalMonths / 12);
+    for (let yr = 1; yr <= totalYearsCount; yr++) {
+      const startIdx = (yr - 1) * 12;
+      const endIdx = Math.min(yr * 12, totalMonths);
+      const yrMonths = monthlyRecords.slice(startIdx, endIdx);
+
+      if (yrMonths.length === 0) continue;
+
+      const openingBalance = yrMonths[0].openingBalance;
+      const contributions = yrMonths.reduce(
+        (sum, item) => sum + item.contribution,
+        0,
+      );
+      const interest = yrMonths.reduce((sum, item) => sum + item.interest, 0);
+      const lastMonth = yrMonths[yrMonths.length - 1];
+
+      rows.push({
+        period: yr,
+        label: `Year ${yr}`,
+        openingBalance,
+        contributions,
+        interest,
+        totalContributions: lastMonth.totalContributions,
+        totalInterest: lastMonth.totalInterest,
+        closingBalance: lastMonth.closingBalance,
+      });
+    }
+  }
+
+  const finalRecord = monthlyRecords[monthlyRecords.length - 1] || {
+    totalContributions: initial,
+    totalInterest: 0,
+    closingBalance: initial,
+  };
+
+  return {
+    rows,
+    totalInvested: finalRecord.totalContributions,
+    totalInterest: finalRecord.totalInterest,
+    finalBalance: finalRecord.closingBalance,
+    periodsCount: rows.length,
+  };
+}

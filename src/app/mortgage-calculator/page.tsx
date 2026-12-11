@@ -105,19 +105,23 @@ function Hero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -z-10 size-[34rem] -translate-x-1/2 rounded-full bg-brand/10 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 -z-10 size-[34rem] -translate-x-1/2 rounded-full bg-brand-sky/15 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 right-0 -z-10 size-[28rem] rounded-full bg-brand/10 blur-3xl"
       />
 
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="flex max-w-3xl flex-col items-start gap-5">
-          <Badge variant="secondary">
+          <Badge variant="secondary" className="text-brand">
             <SparklesIcon data-icon="inline-start" />
             Mortgage repayments
           </Badge>
 
           <h1
             id="mortgage-hero-heading"
-            className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl"
+            className="text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl"
           >
             Mortgage repayments calculator
           </h1>
@@ -132,7 +136,10 @@ function Hero() {
             {["No sign-up needed", "Free to use", "Updates instantly"].map(
               (item) => (
                 <li key={item}>
-                  <Badge variant="outline">
+                  <Badge
+                    variant="outline"
+                    className="border-brand/20 bg-brand-tint/50 text-brand"
+                  >
                     <CheckIcon data-icon="inline-start" />
                     {item}
                   </Badge>
@@ -151,13 +158,13 @@ function CalculatorSection() {
     <section
       id="calculator"
       aria-labelledby="mortgage-calculator-heading"
-      className="bg-muted/30 py-20 sm:py-24"
+      className="bg-muted/40 py-20 sm:py-24"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-2">
           <h2
             id="mortgage-calculator-heading"
-            className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+            className="text-3xl font-bold tracking-tight text-balance sm:text-4xl"
           >
             Calculate your repayments
           </h2>
@@ -177,10 +184,15 @@ function HowItWorks() {
     <section aria-labelledby="how-it-works-heading" className="py-20 sm:py-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 sm:px-6 lg:px-8">
         <div className="flex max-w-2xl flex-col gap-4">
-          <Badge variant="outline">How it works</Badge>
+          <Badge
+            variant="outline"
+            className="border-brand/20 bg-brand-tint/60 text-brand"
+          >
+            How it works
+          </Badge>
           <h2
             id="how-it-works-heading"
-            className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+            className="text-3xl font-bold tracking-tight text-balance sm:text-4xl"
           >
             Three numbers that shape your mortgage.
           </h2>
@@ -194,9 +206,12 @@ function HowItWorks() {
           {steps.map((step) => {
             const Icon = step.icon;
             return (
-              <Card key={step.title}>
+              <Card
+                key={step.title}
+                className="transition-shadow duration-300 hover:shadow-lg hover:shadow-brand/5"
+              >
                 <CardHeader>
-                  <span className="grid size-10 place-items-center rounded-lg bg-brand/10 text-brand">
+                  <span className="grid size-10 place-items-center rounded-xl bg-brand-tint text-brand ring-1 ring-brand/15">
                     <Icon className="size-5" />
                   </span>
                   <CardTitle className="mt-2">{step.title}</CardTitle>
@@ -207,11 +222,11 @@ function HowItWorks() {
           })}
         </div>
 
-        <div className="rounded-2xl bg-muted/50 p-8 sm:p-10">
+        <div className="rounded-2xl bg-brand-tint/50 p-8 ring-1 ring-brand/10 sm:p-10">
           <p className="text-sm leading-relaxed text-muted-foreground">
             <span className="font-medium text-foreground">The maths: </span>
             monthly repayments use the standard amortisation formula,
-            <span className="font-mono text-foreground">
+            <span className="font-mono text-brand">
               {" "}
               M = P × r(1 + r)ⁿ / ((1 + r)ⁿ − 1)
             </span>
@@ -228,14 +243,19 @@ function Faq() {
   return (
     <section
       aria-labelledby="mortgage-faq-heading"
-      className="bg-muted/30 py-20 sm:py-24"
+      className="bg-muted/40 py-20 sm:py-24"
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
         <div className="flex max-w-2xl flex-col gap-4">
-          <Badge variant="outline">FAQ</Badge>
+          <Badge
+            variant="outline"
+            className="border-brand/20 bg-brand-tint/60 text-brand"
+          >
+            FAQ
+          </Badge>
           <h2
             id="mortgage-faq-heading"
-            className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+            className="text-3xl font-bold tracking-tight text-balance sm:text-4xl"
           >
             Mortgage questions, answered.
           </h2>

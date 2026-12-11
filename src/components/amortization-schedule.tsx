@@ -96,7 +96,10 @@ export function AmortizationSchedule({
   const termLabel = `${years} ${years === 1 ? "year" : "years"}`;
 
   return (
-    <Card id="amortization" className="mt-2 scroll-mt-24">
+    <Card
+      id="amortization"
+      className="mt-2 scroll-mt-24 shadow-sm shadow-brand/5"
+    >
       <CardHeader>
         <CardTitle>Amortisation schedule</CardTitle>
         <CardDescription>
@@ -154,13 +157,13 @@ export function AmortizationSchedule({
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-lg ring-1 ring-foreground/10 [&_[data-slot=table-container]]:max-h-[26rem]">
+            <div className="overflow-hidden rounded-lg ring-1 ring-border/80 [&_[data-slot=table-container]]:max-h-[26rem]">
               <Table className="min-w-[34rem]">
                 <TableCaption className="sr-only">
                   Month-by-month amortisation schedule showing the payment,
                   interest, capital and remaining balance.
                 </TableCaption>
-                <TableHeader className="[&_th]:sticky [&_th]:top-0 [&_th]:z-10 [&_th]:border-b [&_th]:border-border [&_th]:bg-card">
+                <TableHeader className="[&_th]:sticky [&_th]:top-0 [&_th]:z-10 [&_th]:border-b [&_th]:border-border [&_th]:bg-brand-tint">
                   <TableRow className="hover:bg-transparent">
                     <TableHead className="text-left">Month</TableHead>
                     <TableHead className="text-right">Payment</TableHead>
@@ -171,7 +174,10 @@ export function AmortizationSchedule({
                 </TableHeader>
                 <TableBody>
                   {visibleRows.map((row) => (
-                    <TableRow key={row.month}>
+                    <TableRow
+                      key={row.month}
+                      className="hover:bg-brand-tint/40"
+                    >
                       <TableCell className="text-left tabular-nums text-muted-foreground">
                         {row.month}
                       </TableCell>

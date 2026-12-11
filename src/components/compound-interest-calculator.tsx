@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { TrendingUpIcon } from "lucide-react";
+import Link from "next/link";
+import { TargetIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -47,15 +48,15 @@ export function CompoundInterestCalculator() {
   const growthPercent = Math.round(result.interestShare * 100);
 
   return (
-    <Card>
+    <Card className="shadow-sm shadow-brand/5">
       <CardHeader>
         <CardTitle>Compound interest calculator</CardTitle>
         <CardDescription>
-          See how regular contributions and compound growth add up over time.
+          Adjust the sliders to see how your savings grow over time.
         </CardDescription>
         <CardAction>
           <Badge variant="secondary">
-            <TrendingUpIcon data-icon="inline-start" />
+            <TargetIcon data-icon="inline-start" />
             Investing
           </Badge>
         </CardAction>
@@ -140,12 +141,12 @@ export function CompoundInterestCalculator() {
               <span className="text-sm text-muted-foreground">
                 Projected balance in {years} years
               </span>
-              <span className="text-3xl font-semibold tracking-tight tabular-nums">
+              <span className="text-3xl font-bold tracking-tight text-brand tabular-nums">
                 {formatCurrency(result.balance)}
               </span>
             </div>
-            <Badge variant="secondary">
-              <TrendingUpIcon data-icon="inline-start" />
+            <Badge variant="secondary" className="text-brand">
+              <TargetIcon data-icon="inline-start" />
               {formatPercent(growthPercent, 0)} growth
             </Badge>
           </div>
@@ -171,11 +172,16 @@ export function CompoundInterestCalculator() {
         </div>
       </CardContent>
 
-      <CardFooter>
+      <CardFooter className="justify-between gap-3">
         <p className="text-xs text-muted-foreground">
-          Projections assume a constant rate with monthly compounding and do not
-          account for fees or inflation.
+          Projections assume a constant rate with monthly compounding.
         </p>
+        <Link
+          href="/compound-interest-calculator#investment-schedule"
+          className="shrink-0 rounded text-xs font-medium text-brand outline-none transition-colors hover:text-brand-deep focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          Full schedule
+        </Link>
       </CardFooter>
     </Card>
   );

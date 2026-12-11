@@ -44,7 +44,7 @@ export function MortgageCalculator() {
   const interestPercent = Math.round(result.interestShare * 100);
 
   return (
-    <Card>
+    <Card className="shadow-sm shadow-brand/5">
       <CardHeader>
         <CardTitle>Mortgage repayment calculator</CardTitle>
         <CardDescription>
@@ -119,7 +119,7 @@ export function MortgageCalculator() {
             <span className="text-sm text-muted-foreground">
               Estimated monthly repayment
             </span>
-            <span className="text-3xl font-semibold tracking-tight tabular-nums">
+            <span className="text-3xl font-bold tracking-tight text-brand tabular-nums">
               {formatCurrency(result.monthly)}
             </span>
           </div>
@@ -157,7 +157,7 @@ export function MortgageCalculator() {
         </p>
         <Link
           href="/mortgage-calculator#amortization"
-          className="shrink-0 rounded text-xs font-medium text-brand outline-none transition-colors hover:text-brand/80 focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="shrink-0 rounded text-xs font-medium text-brand outline-none transition-colors hover:text-brand-deep focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           Full schedule
         </Link>

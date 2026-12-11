@@ -21,14 +21,11 @@ export const sectionLinks = [
   { label: "FAQ", href: "/#faq" },
 ];
 
-export const navLinks = [
-  ...sectionLinks,
-  { label: "Mortgage calculator", href: "/mortgage-calculator" },
-];
+export const navLinks = [...sectionLinks];
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <SiteLogo />
 
@@ -37,6 +34,7 @@ export function SiteHeader() {
             <Button
               key={link.href}
               variant="ghost"
+              className="text-muted-foreground hover:bg-brand-tint hover:text-brand"
               render={<Link href={link.href} />}
               nativeButton={false}
             >
@@ -47,7 +45,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <Button
-            className="hidden lg:inline-flex"
+            className="hidden shadow-sm shadow-brand/25 lg:inline-flex"
             render={<Link href="/#calculators" />}
             nativeButton={false}
           >
@@ -78,7 +76,7 @@ export function SiteHeader() {
                     render={
                       <Link
                         href={link.href}
-                        className="flex items-center rounded-lg px-3 py-2 text-sm font-medium text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+                        className="flex items-center rounded-full px-3 py-2 text-sm font-medium text-foreground outline-none transition-colors hover:bg-brand-tint hover:text-brand focus-visible:ring-3 focus-visible:ring-ring/50"
                       />
                     }
                     nativeButton={false}
@@ -100,6 +98,10 @@ export function SiteHeader() {
           </Sheet>
         </div>
       </div>
+      <div
+        aria-hidden="true"
+        className="h-px bg-linear-to-r from-transparent via-brand/35 to-transparent"
+      />
     </header>
   );
 }

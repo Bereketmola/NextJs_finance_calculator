@@ -32,6 +32,7 @@ import { HeroSlideshow } from "@/components/hero-slideshow";
 import { MortgageCalculator } from "@/components/mortgage-calculator";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SiteLogoMark } from "@/components/site-logo";
 
 export const metadata: Metadata = {
   title: "FinWise — Mortgage & Compound Interest Calculators",
@@ -140,15 +141,33 @@ function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden border-b border-border/60 bg-black text-white"
+      className="relative isolate flex min-h-[32rem] items-center overflow-hidden border-b border-border/60 bg-[#061a2c] sm:min-h-[36rem] lg:min-h-[42rem]"
     >
-      <HeroSlideshow />
+      <HeroSlideshow
+        sizes="100vw"
+        overlay={
+          <>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[#041628]/55"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-r from-[#041628]/95 via-[#041628]/70 to-[#041628]/45 lg:to-[#041628]/15"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-[#041628]/85 via-[#041628]/25 to-transparent"
+            />
+          </>
+        }
+      />
 
-      <div className="relative z-10 mx-auto flex min-h-[32rem] max-w-6xl flex-col justify-center px-4 py-20 sm:min-h-[36rem] sm:px-6 lg:min-h-[40rem] lg:px-8 lg:py-28">
-        <div className="flex max-w-2xl flex-col items-start gap-6">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-20 pb-28 sm:px-6 sm:py-24 sm:pb-32 lg:px-8 lg:py-32">
+        <div className="flex max-w-3xl flex-col items-start gap-6">
           <Badge
-            variant="secondary"
-            className="border border-white/15 bg-white/10 text-white backdrop-blur-sm"
+            variant="outline"
+            className="border-white/25 bg-white/10 text-white backdrop-blur-md"
           >
             <SparklesIcon data-icon="inline-start" />
             Smarter financial planning
@@ -156,13 +175,13 @@ function Hero() {
 
           <h1
             id="hero-heading"
-            className="text-4xl font-semibold tracking-tight text-balance text-white sm:text-5xl lg:text-6xl"
+            className="text-4xl font-bold tracking-tight text-balance text-white sm:text-5xl lg:text-6xl"
           >
             Plan your money with{" "}
-            <span className="text-emerald-300">confidence</span>.
+            <span className="text-brand-sky">confidence</span>.
           </h1>
 
-          <p className="max-w-xl text-lg leading-relaxed text-white/85">
+          <p className="max-w-xl text-lg leading-relaxed text-white/80">
             Two clear, powerful calculators for the decisions that matter most.
             Estimate your mortgage repayments and watch your savings grow with
             compound interest — in seconds.
@@ -171,7 +190,7 @@ function Hero() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button
               size="lg"
-              className="bg-brand text-brand-foreground hover:bg-brand/90"
+              className="px-6 shadow-lg shadow-black/25"
               render={<a href="#calculators" />}
               nativeButton={false}
             >
@@ -181,7 +200,7 @@ function Hero() {
             <Button
               size="lg"
               variant="outline"
-              className="border-white/35 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+              className="border-white/35 bg-white/5 px-6 text-white backdrop-blur-sm hover:bg-white/15 hover:text-white dark:border-white/35 dark:bg-white/10 dark:hover:bg-white/20"
               render={<a href="#mortgage" />}
               nativeButton={false}
             >
@@ -195,7 +214,7 @@ function Hero() {
                 <li key={item}>
                   <Badge
                     variant="outline"
-                    className="border-white/25 bg-white/5 text-white/90 backdrop-blur-sm"
+                    className="border-white/20 bg-white/10 text-white/90 backdrop-blur-sm"
                   >
                     <CheckIcon data-icon="inline-start" />
                     {item}
@@ -231,10 +250,15 @@ function SectionHeading({
           : "flex max-w-2xl flex-col gap-4"
       }
     >
-      <Badge variant="outline">{eyebrow}</Badge>
+      <Badge
+        variant="outline"
+        className="border-brand/20 bg-brand-tint/60 text-brand"
+      >
+        {eyebrow}
+      </Badge>
       <h2
         id={id}
-        className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+        className="text-3xl font-bold tracking-tight text-balance sm:text-4xl"
       >
         {title}
       </h2>
@@ -270,7 +294,7 @@ function Calculators() {
     <section
       id="calculators"
       aria-labelledby="calculators-heading"
-      className="bg-muted/30 py-20 sm:py-24"
+      className="bg-muted/40 py-20 sm:py-24"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-16 px-4 sm:px-6 lg:gap-24 lg:px-8">
         <SectionHeading
@@ -336,10 +360,10 @@ function Calculators() {
             <BenefitList items={compoundBenefits} />
             <div>
               <Button
-                render={<a href="#compound-calculator" />}
+                render={<Link href="/compound-interest-calculator" />}
                 nativeButton={false}
               >
-                Project my savings
+                Open the compound interest calculator
                 <ArrowRightIcon data-icon="inline-end" />
               </Button>
             </div>
@@ -369,9 +393,12 @@ function WhyFinWise() {
           {reasons.map((reason) => {
             const Icon = reason.icon;
             return (
-              <Card key={reason.title}>
+              <Card
+                key={reason.title}
+                className="transition-shadow duration-300 hover:shadow-lg hover:shadow-brand/5"
+              >
                 <CardHeader>
-                  <span className="grid size-10 place-items-center rounded-lg bg-brand/10 text-brand">
+                  <span className="grid size-10 place-items-center rounded-xl bg-brand-tint text-brand ring-1 ring-brand/15">
                     <Icon className="size-5" />
                   </span>
                   <CardTitle className="mt-2">{reason.title}</CardTitle>
@@ -382,7 +409,7 @@ function WhyFinWise() {
           })}
         </div>
 
-        <div className="grid gap-6 rounded-2xl bg-muted/50 p-8 sm:grid-cols-3 sm:p-10">
+        <div className="grid gap-6 rounded-2xl bg-linear-to-r from-brand-tint/70 via-muted/60 to-brand-tint/40 p-8 ring-1 ring-brand/10 sm:grid-cols-3 sm:p-10">
           {[
             {
               icon: ShieldCheckIcon,
@@ -403,7 +430,7 @@ function WhyFinWise() {
             const Icon = item.icon;
             return (
               <div key={item.label} className="flex items-start gap-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-background text-brand ring-1 ring-foreground/10">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-background text-brand ring-1 ring-brand/15">
                   <Icon className="size-5" />
                 </span>
                 <div className="flex flex-col gap-0.5">
@@ -428,7 +455,7 @@ function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="bg-muted/30 py-20 sm:py-24"
+      className="bg-muted/40 py-20 sm:py-24"
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
         <SectionHeading
@@ -459,31 +486,38 @@ function FinalCta() {
       aria-labelledby="cta-heading"
       className="px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
     >
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-primary px-6 py-16 text-center text-primary-foreground sm:px-12 sm:py-20">
+      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-linear-to-br from-[#082A47] via-[#10619E] to-[#1373BF] px-6 py-16 text-center text-primary-foreground sm:px-12 sm:py-20">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-brand/40 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-brand-sky/30 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 -left-16 size-72 rounded-full bg-brand/20 blur-3xl"
+          className="pointer-events-none absolute -bottom-32 -left-16 size-72 rounded-full bg-brand-sky/15 blur-3xl"
         />
+        <SiteLogoMark className="pointer-events-none absolute -bottom-12 -right-10 size-64 opacity-15" />
 
         <div className="relative flex flex-col items-center gap-5">
-          <Badge variant="secondary">Start planning today</Badge>
+          <Badge
+            variant="outline"
+            className="border-white/25 bg-white/10 text-white backdrop-blur-sm"
+          >
+            Start planning today
+          </Badge>
           <h2
             id="cta-heading"
-            className="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+            className="max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl"
           >
             Your financial future starts with a better plan.
           </h2>
-          <p className="max-w-xl text-primary-foreground/70">
+          <p className="max-w-xl text-primary-foreground/75">
             Run the numbers, compare your options and move forward with a clear
             picture of what comes next.
           </p>
           <Button
             size="lg"
             variant="secondary"
+            className="bg-white px-6 text-primary hover:bg-white/90"
             render={<a href="#calculators" />}
             nativeButton={false}
           >

@@ -14,7 +14,7 @@ const calculatorLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/60">
+    <footer className="border-t border-border/70 bg-linear-to-b from-background to-brand-tint/40">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
           <div className="flex max-w-xs flex-col gap-3">
@@ -26,13 +26,13 @@ export function SiteFooter() {
           </div>
 
           <nav aria-label="Navigate" className="flex flex-col gap-3">
-            <h2 className="text-sm font-medium">Navigate</h2>
+            <h2 className="font-heading text-sm font-semibold">Navigate</h2>
             <ul className="flex flex-col gap-2">
               {sectionLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="rounded text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="rounded text-sm text-muted-foreground outline-none transition-colors hover:text-brand focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
                     {link.label}
                   </Link>
@@ -42,13 +42,13 @@ export function SiteFooter() {
           </nav>
 
           <nav aria-label="Calculators" className="flex flex-col gap-3">
-            <h2 className="text-sm font-medium">Calculators</h2>
+            <h2 className="font-heading text-sm font-semibold">Calculators</h2>
             <ul className="flex flex-col gap-2">
               {calculatorLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="rounded text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="rounded text-sm text-muted-foreground outline-none transition-colors hover:text-brand focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
                     {link.label}
                   </Link>
@@ -58,7 +58,7 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <Separator className="my-8" />
+        <Separator className="my-8 bg-border/80" />
 
         <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
           <p className="text-sm text-muted-foreground">
@@ -66,7 +66,7 @@ export function SiteFooter() {
           </p>
           <Link
             href="/#home"
-            className="rounded text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="rounded text-sm text-muted-foreground outline-none transition-colors hover:text-brand focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             Back to top
           </Link>

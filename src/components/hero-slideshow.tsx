@@ -1,7 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 
 import { cn } from "cn";
 
@@ -46,7 +51,13 @@ function usePrefersReducedMotion() {
   );
 }
 
-export function HeroSlideshow() {
+export function HeroSlideshow({
+  sizes = "100vw",
+  overlay,
+}: {
+  sizes?: string;
+  overlay?: ReactNode;
+}) {
   const reducedMotion = usePrefersReducedMotion();
   // The extra index is a clone of the first slide used to loop seamlessly.
   const [index, setIndex] = useState(0);
@@ -108,7 +119,7 @@ export function HeroSlideshow() {
               priority={slideIndex === 0}
               loading="eager"
               quality={85}
-              sizes="100vw"
+              sizes={sizes}
               className="object-cover"
               style={{ objectPosition: slide.position }}
             />
@@ -116,43 +127,34 @@ export function HeroSlideshow() {
         ))}
       </div>
 
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-black/55 sm:bg-black/45"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-black/20 sm:via-black/45 sm:to-black/10"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
-      />
+      {overlay}
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20">
-        <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 sm:px-6 lg:px-8">
-          {SLIDES.map((slide, slideIndex) => (
-            <button
-              key={slide.src}
-              type="button"
-              aria-label={`Show background image ${slideIndex + 1}: ${slide.label}`}
-              aria-current={activeIndex === slideIndex ? "true" : undefined}
-              onClick={() => {
-                setAnimate(true);
-                setIndex(slideIndex);
-              }}
-              className="group pointer-events-auto flex h-6 w-8 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-black/30"
-            >
-              <span
-                className={cn(
-                  "block h-1.5 w-8 rounded-full transition-colors",
-                  activeIndex === slideIndex
-                    ? "bg-white"
-                    : "bg-white/35 group-hover:bg-white/60",
-                )}
-              />
-            </button>
-          ))}
+      <div className="pointer-events-none absolute inset-x-0 bottom-6 z-20">
+        <div className="mx-auto flex max-w-6xl items-center justify-end gap-2 px-4 sm:px-6 lg:px-8">
+          <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-[#071a2b]/45 p-1.5 backdrop-blur-sm">
+            {SLIDES.map((slide, slideIndex) => (
+              <button
+                key={slide.src}
+                type="button"
+                aria-label={`Show background image ${slideIndex + 1}: ${slide.label}`}
+                aria-current={activeIndex === slideIndex ? "true" : undefined}
+                onClick={() => {
+                  setAnimate(true);
+                  setIndex(slideIndex);
+                }}
+                className="group flex h-4 w-8 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#071a2b]/60"
+              >
+                <span
+                  className={cn(
+                    "block h-1.5 w-8 rounded-full transition-colors",
+                    activeIndex === slideIndex
+                      ? "bg-brand-sky"
+                      : "bg-white/40 group-hover:bg-white/70",
+                  )}
+                />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>
